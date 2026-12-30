@@ -117,6 +117,7 @@ let package = Package(
     .testTarget(
       name: "LinuxHalSwiftIOTests",
       dependencies: [
+        .target(name: "CLinuxHalSwiftIO"),
         .target(name: "LinuxHalSwiftIO"),
         .target(name: "AsyncSwiftIO"),
       ],

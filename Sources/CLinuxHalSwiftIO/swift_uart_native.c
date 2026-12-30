@@ -132,6 +132,9 @@ int swifthal_uart__set_raw(int fd) {
       ~(IGNBRK | BRKINT | PARMRK | ISTRIP | INLCR | IGNCR | ICRNL | IXON);
   tty.c_oflag &= ~OPOST;
   tty.c_lflag &= ~(ECHO | ECHONL | ICANON | ISIG | IEXTEN);
+  // a read waits for a byte, whatever the last program to use the port had set
+  tty.c_cc[VMIN] = 1;
+  tty.c_cc[VTIME] = 0;
 
   if (ioctl(fd, TCSETS2, &tty) < 0)
     return -errno;
